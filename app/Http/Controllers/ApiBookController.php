@@ -11,8 +11,8 @@ class ApiBookController extends Controller
 {
     public function index()
     {
-        // Menggunakan paginate(2) sesuai contoh modul atau bisa gunakan all()
-        $books = Book::paginate(2);
+        // Mengambil semua data buku agar tampil semua di React
+        $books = Book::all();
         return new BookCollection($books);
     }
 

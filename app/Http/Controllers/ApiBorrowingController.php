@@ -19,9 +19,7 @@ class ApiBorrowingController extends Controller
     {
         $borrowing = new Borrowing();
         $borrowing->book_id = $request->input('book_id');
-        $borrowing->borrower_id = $request->input('borrower_id');
-        $borrowing->borrow_date = $request->input('borrow_date');
-        $borrowing->return_date = $request->input('return_date');
+        $borrowing->user_id = $request->input('user_id');
         $borrowing->save();
 
         // Kembalikan data aslinya, bukan cuma pesan 'message'

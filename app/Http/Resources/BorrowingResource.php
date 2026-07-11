@@ -17,9 +17,11 @@ class BorrowingResource extends JsonResource
         return [
             'id' => $this->id,
             'book_id' => $this->book_id,
-            'borrower_id' => $this->borrower_id,
-            'borrow_date' => $this->borrow_date,
-            'return_date' => $this->return_date,
+            'user_id' => $this->user_id,
+            'book' => $this->book ? $this->book->title : 'Unknown Book',
+            'user' => $this->user ? $this->user->name : 'Unknown User',
+            'borrow_date' => $this->created_at ? $this->created_at->format('Y-m-d') : null,
         ];
+        
     }
 }
